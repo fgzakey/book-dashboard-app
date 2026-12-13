@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../main.dart';
 import '../models.dart';
 import 'book_detail_screen.dart';
+import 'search_all_screen.dart';
 
 class BooksScreen extends StatefulWidget {
   const BooksScreen({super.key});
@@ -83,6 +84,14 @@ class _BooksScreenState extends State<BooksScreen> {
                 ? 'Books (${shown.length} / ${state.books.length})'
                 : 'Books (${state.books.length})'),
         actions: [
+          IconButton(
+            tooltip: 'Search all libraries',
+            icon: const Icon(Icons.travel_explore),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SearchAllScreen()),
+            ),
+          ),
           PopupMenuButton<BookSort>(
             icon: const Icon(Icons.sort),
             tooltip: 'Order by',
